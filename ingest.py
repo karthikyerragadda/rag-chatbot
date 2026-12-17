@@ -1,12 +1,12 @@
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
 
-# 1. LOAD - read the PDF
-loader = PyPDFLoader("docs/your_file.pdf")
+# 1. LOAD - read every PDF in docs/
+loader = PyPDFDirectoryLoader("docs/")
 pages = loader.load()
-print(f"Loaded {len(pages)} pages")
+print(f"Loaded {len(pages)} pages from docs/")
 
 # 2. CHUNK - split into smaller pieces
 splitter = RecursiveCharacterTextSplitter(
